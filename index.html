@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What's New: Snowflake CoWork & Cortex Agents — WN202T 세션 요약</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sf-blue: #29B5E8;
+    --sf-blue-dark: #1a8fb8;
+    --sf-navy: #0B1426;
+    --sf-navy-mid: #112240;
+    --sf-card: #162035;
+    --sf-card-light: #1d2d50;
+    --sf-text: #E8F0FE;
+    --sf-text-muted: #8BA3C7;
+    --sf-accent: #00D4B1;
+    --sf-gold: #FFB547;
+    --sf-pink: #FF6B9D;
+    --sf-green: #4CAF82;
+    --border: rgba(41,181,232,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', 'Inter', sans-serif;
+    background: var(--sf-navy);
+    color: var(--sf-text);
+    line-height: 1.7;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #0B1426 0%, #0D2137 40%, #0A1E3A 100%);
+    padding: 80px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -150px; left: 50%;
+    transform: translateX(-50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(41,181,232,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(41,181,232,0.15);
+    border: 1px solid rgba(41,181,232,0.4);
+    color: var(--sf-blue);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 3.8vw, 48px);
+    font-weight: 800;
+    background: linear-gradient(135deg, #ffffff 0%, var(--sf-blue) 60%, var(--sf-accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .hero-sub { font-size: 16px; color: var(--sf-text-muted); margin-bottom: 12px; }
+  .hero-sub2 { font-size: 14px; color: var(--sf-text-muted); margin-bottom: 48px; }
+  .hero-stats { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; }
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 36px; font-weight: 800; color: var(--sf-blue); display: block; }
+  .stat-label { font-size: 12px; color: var(--sf-text-muted); letter-spacing: 0.5px; }
+  .theme-banner {
+    margin-top: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, rgba(0,212,177,0.1), rgba(41,181,232,0.1));
+    border: 1px solid rgba(0,212,177,0.3);
+    border-radius: 12px;
+    padding: 14px 28px;
+  }
+  .theme-icon { font-size: 22px; }
+  .theme-text { font-size: 17px; font-weight: 700; color: var(--sf-accent); }
+
+  .screenshot-banner {
+    max-width: 900px;
+    margin: 40px auto 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+  .screenshot-banner img { width: 100%; display: block; }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 64px 0; }
+  .section-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-sub { color: var(--sf-text-muted); margin-bottom: 40px; font-size: 15px; }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  @media (max-width: 700px) { .overview-grid { grid-template-columns: 1fr; } }
+  .overview-card {
+    background: var(--sf-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .overview-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--sf-blue);
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .overview-card p { color: var(--sf-text-muted); font-size: 15px; line-height: 1.7; }
+
+  .speakers-grid {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .speaker-card {
+    background: var(--sf-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex: 1;
+    min-width: 280px;
+  }
+  .speaker-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sf-blue), var(--sf-accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--sf-navy);
+    flex-shrink: 0;
+  }
+  .speaker-info h3 { font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .speaker-info p { font-size: 13px; color: var(--sf-text-muted); }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+  @media (max-width: 800px) { .pillars-grid { grid-template-columns: 1fr; } }
+  .pillar-card {
+    background: var(--sf-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pillar-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .pillar-card.blue::before { background: linear-gradient(90deg, var(--sf-blue), var(--sf-accent)); }
+  .pillar-card.gold::before { background: linear-gradient(90deg, var(--sf-gold), var(--sf-pink)); }
+  .pillar-card.green::before { background: linear-gradient(90deg, var(--sf-green), var(--sf-accent)); }
+  .pillar-num {
+    font-size: 48px;
+    font-weight: 900;
+    opacity: 0.08;
+    position: absolute;
+    top: 12px; right: 20px;
+    line-height: 1;
+  }
+  .pillar-icon { font-size: 28px; margin-bottom: 12px; }
+  .pillar-card h3 { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+  .pillar-card p { font-size: 14px; color: var(--sf-text-muted); line-height: 1.7; }
+  .pillar-features { margin-top: 16px; }
+  .pillar-features li {
+    font-size: 13px;
+    color: var(--sf-text-muted);
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    list-style: none;
+    padding-left: 16px;
+    position: relative;
+  }
+  .pillar-features li::before { content: '→'; position: absolute; left: 0; color: var(--sf-blue); font-size: 12px; }
+
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 900px) { .highlights-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .highlights-grid { grid-template-columns: 1fr; } }
+  .highlight-card {
+    background: var(--sf-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .highlight-card:hover { transform: translateY(-2px); border-color: rgba(41,181,232,0.5); }
+  .highlight-icon { font-size: 26px; margin-bottom: 12px; }
+  .highlight-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .badge-ga { background: rgba(0,212,177,0.15); color: var(--sf-accent); border: 1px solid rgba(0,212,177,0.3); }
+  .badge-preview { background: rgba(41,181,232,0.15); color: var(--sf-blue); border: 1px solid rgba(41,181,232,0.3); }
+  .badge-new { background: rgba(255,181,71,0.15); color: var(--sf-gold); border: 1px solid rgba(255,181,71,0.3); }
+  .badge-soon { background: rgba(255,107,157,0.15); color: var(--sf-pink); border: 1px solid rgba(255,107,157,0.3); }
+  .highlight-card h3 { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .highlight-card p { font-size: 13px; color: var(--sf-text-muted); line-height: 1.6; }
+
+  .demo-timeline { position: relative; }
+  .demo-timeline::before {
+    content: '';
+    position: absolute;
+    left: 28px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--sf-blue), var(--sf-accent), var(--sf-gold));
+    opacity: 0.3;
+  }
+  .demo-step {
+    display: flex;
+    gap: 28px;
+    margin-bottom: 40px;
+    position: relative;
+  }
+  .demo-step-num {
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    background: var(--sf-card);
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--sf-blue);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .demo-step-content {
+    background: var(--sf-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    flex: 1;
+  }
+  .demo-step-content h3 { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .demo-step-content p { font-size: 14px; color: var(--sf-text-muted); line-height: 1.6; }
+  .demo-timestamp {
+    display: inline-block;
+    font-size: 11px;
+    color: var(--sf-blue);
+    background: rgba(41,181,232,0.1);
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-family: monospace;
+  }
+  .demo-screenshot {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 16px;
+    display: block;
+    border: 1px solid var(--border);
+  }
+
+  .quotes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 700px) { .quotes-grid { grid-template-columns: 1fr; } }
+  .quote-card {
+    background: var(--sf-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--sf-blue);
+    border-radius: 14px;
+    padding: 24px 28px;
+  }
+  .quote-card blockquote {
+    font-size: 15px;
+    font-style: italic;
+    color: var(--sf-text);
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+  .quote-card blockquote::before { content: '\201C'; font-size: 40px; color: var(--sf-blue); line-height: 0; vertical-align: -14px; margin-right: 4px; }
+  .quote-attr { font-size: 13px; color: var(--sf-text-muted); }
+  .quote-attr strong { color: var(--sf-blue); }
+
+  .cta-section {
+    background: linear-gradient(135deg, var(--sf-card), var(--sf-card-light));
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 48px;
+    text-align: center;
+    margin: 64px 0;
+  }
+  .cta-section h2 { font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 12px; }
+  .cta-section p { color: var(--sf-text-muted); margin-bottom: 32px; font-size: 16px; }
+  .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--sf-blue), var(--sf-accent));
+    color: var(--sf-navy);
+    font-weight: 700;
+    padding: 12px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    display: inline-block;
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--sf-blue);
+    font-weight: 600;
+    padding: 11px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    display: inline-block;
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid var(--border);
+    color: var(--sf-text-muted);
+    font-size: 13px;
+  }
+  footer strong { color: var(--sf-blue); }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: rgba(41,181,232,0.1);
+    color: var(--sf-blue);
+    border: 1px solid rgba(41,181,232,0.2);
+    margin-right: 6px;
+    margin-bottom: 6px;
+  }
+
+  .callout {
+    background: linear-gradient(135deg, rgba(0,212,177,0.08), rgba(41,181,232,0.05));
+    border: 1px solid rgba(0,212,177,0.25);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin: 20px 0;
+    font-size: 14px;
+    color: var(--sf-text-muted);
+  }
+  .callout strong { color: var(--sf-accent); }
+
+  .video-embed-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    margin: 16px 0 6px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+    background: #000;
+  }
+  .video-embed-wrapper video { width: 100%; height: 100%; }
+  .video-timestamp-badge {
+    display: inline-block;
+    background: rgba(41,181,232,0.12);
+    border: 1px solid rgba(41,181,232,0.35);
+    color: var(--sf-blue);
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    font-family: monospace;
+  }
+
+  ::cue {
+    font-size: 16px;
+    font-family: 'Noto Sans KR', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+    background: rgba(0,0,0,0.65);
+    color: #ffffff;
+    line-height: 1.6;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+  }
+
+  .actions-section { background: linear-gradient(135deg, var(--sf-navy-mid), var(--sf-navy)); border-top: 1px solid var(--border); padding: 64px 0; }
+  .action-list { display: flex; flex-direction: column; gap: 12px; }
+  .action-item { display: flex; align-items: flex-start; gap: 16px; background: var(--sf-card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px; transition: border-color 0.2s; }
+  .action-item:hover { border-color: rgba(41,181,232,0.4); }
+  .priority-badge { flex-shrink: 0; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.5px; margin-top: 1px; }
+  .priority-high { background: rgba(76,175,130,0.2); color: var(--sf-green); }
+  .priority-mid { background: rgba(41,181,232,0.15); color: var(--sf-blue); }
+  .priority-low { background: rgba(167,139,250,0.15); color: #A78BFA; }
+  .action-text { font-size: 14.5px; color: #C9D8F0; line-height: 1.6; }
+  .section-desc { color: var(--sf-text-muted); margin-bottom: 32px; font-size: 15px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">📋 세션 요약 · WN202T · What's New</div>
+  <h1>What's New: Snowflake CoWork<br>& Cortex Agents — 실질적 비즈니스 성과</h1>
+  <p class="hero-sub">빌더스 허브 시어터 · 2026년 6월 2일 화요일 · 오후 2:30–2:50 (PDT)</p>
+  <p class="hero-sub2">Snowflake Summit 2026 · "AI를 비즈니스 현실로(Making AI Real for Business)"</p>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">20</span>
+      <span class="stat-label">분 세션</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">3</span>
+      <span class="stat-label">핵심 축</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">5+</span>
+      <span class="stat-label">신규 기능</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">2</span>
+      <span class="stat-label">발표자</span>
+    </div>
+  </div>
+
+  <div class="theme-banner">
+    <span class="theme-icon">🤝</span>
+    <span class="theme-text">비즈니스 위에 구축된 개인 업무 에이전트(Personal Work Agent)</span>
+  </div>
+
+  <div class="screenshot-banner">
+    <img src="screenshots/01_opening_title.jpg" alt="What's New with Snowflake CoWork — 타이틀 슬라이드">
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section>
+  <div class="container">
+    <h2 class="section-title">📋 세션 개요</h2>
+    <p class="section-sub">AI는 이해하는 컨텍스트만큼만 강력합니다.</p>
+
+    <div class="overview-grid">
+      <div class="overview-card">
+        <h3>세션 소개</h3>
+        <p>Snowflake CoWork의 새로운 기능을 확인하세요 — 모든 지식을 신뢰할 수 있는 비즈니스 의사결정으로 전환하도록 설계된 엔터프라이즈 인텔리전스 에이전트입니다. 대시보드를 넘어 거버넌스가 확보된 엔터프라이즈 데이터와 공유 비즈니스 정의에 기반하여 핵심적인 "왜(Why)"를 파악하는 방법을 알아보세요.</p>
+      </div>
+      <div class="overview-card">
+        <h3>제품 진화</h3>
+        <p>Snowflake CoWork는 <strong>Snowflake Intelligence</strong>의 새 이름입니다. 처음에 "데이터와 대화하기" 도구로 출시되었던 CoWork는 이제 완전한 <strong style="color:#fff">개인 업무 에이전트(Personal Work Agent)</strong> — 당신의 비서실장(Chief of Staff) — 으로 진화하여 엔터프라이즈 전반에서 읽고, 쓰고, 행동합니다.</p>
+      </div>
+      <div class="overview-card">
+        <h3>세션 세부정보</h3>
+        <p>
+          <span class="tag">시어터 세션</span>
+          <span class="tag">20분</span>
+          <span class="tag">입문</span><br><br>
+          <strong style="color:#fff">다룬 기능:</strong><br>
+          Cortex Agents · Snowflake CoWork · Cortex AI Functions
+        </p>
+      </div>
+      <div class="overview-card">
+        <h3>해결하려는 문제</h3>
+        <p>SQL 작성, 원시 데이터 추출, 대시보드 탐색, 티켓 제출, 분석가 답변 대기 등 수동 작업이 비즈니스 사용자를 지치게 합니다. 하루가 끝날 때 아무런 의사결정도 내리지 못하는 상황이 발생합니다. CoWork는 자율적이고 거버넌스가 확보된 에이전트로 이 악순환을 해소합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPEAKERS -->
+<section style="padding-top: 0;">
+  <div class="container">
+    <h2 class="section-title">🎤 발표자</h2>
+    <p class="section-sub">Snowflake CoWork 제품 및 엔지니어링 핵심 기여자</p>
+    <div class="speakers-grid">
+      <div class="speaker-card">
+        <div class="speaker-avatar">EG</div>
+        <div class="speaker-info">
+          <h3>Effie Goenawan</h3>
+          <p>Principal Product Manager, AI<br>Snowflake</p>
+        </div>
+      </div>
+      <div class="speaker-card">
+        <div class="speaker-avatar">RA</div>
+        <div class="speaker-info">
+          <h3>Reza Akhavan</h3>
+          <p>Sr. Manager, Engineering (AI)<br>Snowflake</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THREE PILLARS -->
+<section>
+  <div class="container">
+    <h2 class="section-title">🏛️ 3가지 핵심 축</h2>
+    <p class="section-sub">"한 가지만 기억하실 것이 있다면, 바로 이것입니다: 새로운 것을 정의하는 3가지 핵심 축." — Effie Goenawan</p>
+
+    <div class="screenshot-banner" style="margin-top: 0; margin-bottom: 32px; max-width: 100%;">
+      <img src="screenshots/03_three_pillars.jpg" alt="Snowflake CoWork: What's New — 3가지 축">
+    </div>
+
+    <div class="pillars-grid">
+      <div class="pillar-card blue">
+        <div class="pillar-num">1</div>
+        <div class="pillar-icon">🧑‍💼</div>
+        <h3>개인 에이전트(Personal Agent)</h3>
+        <p>모든 하위 에이전트(영업, 재무, HR, 오피스)를 통합 관리하는 단일 에이전트 — 당신이 누구인지 알고 시간이 갈수록 더 똑똑해지는 "비서실장"입니다.</p>
+        <ul class="pillar-features">
+          <li>여러 하위 에이전트를 원활하게 오케스트레이션</li>
+          <li>User Memory — 선호도와 컨텍스트를 기억</li>
+          <li>User Skills — 개인화된 워크플로 템플릿</li>
+          <li>Slack, Jira, 이메일, 커스텀 MCP 연동</li>
+          <li>PDF &amp; PPT 보고서 자동 생성</li>
+          <li>iOS 앱 — App Store에서 바로 이용 가능</li>
+        </ul>
+      </div>
+
+      <div class="pillar-card gold">
+        <div class="pillar-num">2</div>
+        <div class="pillar-icon">⚡</div>
+        <h3>자율 에이전트(Autonomous Agent)</h3>
+        <p>잠자는 동안에도 작동합니다. 스케줄 자동화가 인사이트를 받은편지함으로 전달하여, 매일 아침 아무런 수고 없이 정보를 파악한 상태로 하루를 시작할 수 있습니다.</p>
+        <ul class="pillar-features">
+          <li>스케줄 작업 &amp; 모닝 브리핑</li>
+          <li>Deep Research — 멀티 에이전트 스웜 분석</li>
+          <li>Analytical Search — 비정형 데이터 쿼리</li>
+          <li>코드 실행 — Python 스크립트, 리치 출력</li>
+          <li>근본 원인 분석 &amp; 다음 단계 추천</li>
+          <li>웹 검색 통합 (확장 중)</li>
+        </ul>
+      </div>
+
+      <div class="pillar-card green">
+        <div class="pillar-num">3</div>
+        <div class="pillar-icon">📊</div>
+        <h3>AI 퍼스트 BI(AI-First BI)</h3>
+        <p>비즈니스 인텔리전스를 처음부터 재설계합니다 — 기존 BI에 AI를 덧붙이는 것이 아니라, 에이전트 시대를 위해 거버넌스가 내장된 BI를 새로 구축합니다.</p>
+        <ul class="pillar-features">
+          <li>Artifacts — 거버넌스가 확보된 아름다운 시각화 (Public Preview)</li>
+          <li>멀티 타일 대시보드 — 대시보드에서 자연어 Q&amp;A</li>
+          <li>역할 기반 접근 제어로 시각화 공유</li>
+          <li>Cortex Code로 Snowsight에서 대시보드 구축</li>
+          <li>CoWork에서 특정 역할에 퍼블리시</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+</section>
+
+<!-- KEY HIGHLIGHTS -->
+<section>
+  <div class="container">
+    <h2 class="section-title">⭐ 주요 신규 기능</h2>
+    <p class="section-sub">Summit 2026에서 발표된 5개 이상의 주요 신규 기능</p>
+
+    <div class="highlights-grid">
+      <div class="highlight-card">
+        <div class="highlight-icon">🧠</div>
+        <span class="highlight-badge badge-ga">GA</span>
+        <h3>Snowflake CoWork</h3>
+        <p>이전의 Snowflake Intelligence — 이제 개인 업무 에이전트(Personal Work Agent)로 거듭났습니다. 정식 출시(GA)되어 조직의 업무 방식을 혁신할 준비가 완료되었습니다.</p>
+      </div>
+
+      <div class="highlight-card">
+        <div class="highlight-icon">💾</div>
+        <span class="highlight-badge badge-new">New</span>
+        <h3>User Memory &amp; Skills</h3>
+        <p>에이전트가 당신이 누구인지 학습합니다. Memory는 컨텍스트와 선호도를 유지하며, Skills는 미팅 노트, 보고서, 고객 준비 등 개인 워크플로 표준을 인코딩합니다.</p>
+      </div>
+
+      <div class="highlight-card">
+        <div class="highlight-icon">📱</div>
+        <span class="highlight-badge badge-ga">Live</span>
+        <h3>iOS 앱</h3>
+        <p>Snowflake CoWork가 iOS App Store에 출시되었습니다. "Snowflake Intelligence" 또는 "Snowflake CoWork"로 검색하세요. 당신의 비즈니스 데이터를 이동 중에도 어디서나 확인할 수 있습니다.</p>
+      </div>
+
+      <div class="highlight-card">
+        <div class="highlight-icon">🔬</div>
+        <span class="highlight-badge badge-preview">Preview</span>
+        <h3>Deep Research</h3>
+        <p>멀티 에이전트 스웜이 가장 복잡한 "왜(Why)" 질문에 답합니다. 하위 에이전트를 생성하여 정형, 비정형, 웹 등 모든 가용 데이터 소스를 분석합니다. 분석가에게 수일이 걸리던 작업이 이제 수분 만에 완료됩니다.</p>
+      </div>
+
+      <div class="highlight-card">
+        <div class="highlight-icon">🎨</div>
+        <span class="highlight-badge badge-preview">Public Preview</span>
+        <h3>Artifacts &amp; Dashboards</h3>
+        <p>아름답고 거버넌스가 확보된 데이터 시각화입니다. 링크로 저장, 공유, 협업할 수 있으며 역할 기반 접근 제어가 자동 적용됩니다. 멀티 타일 대시보드는 자연어 Q&amp;A를 지원합니다.</p>
+      </div>
+
+      <div class="highlight-card">
+        <div class="highlight-icon">⏰</div>
+        <span class="highlight-badge badge-new">New</span>
+        <h3>스케줄 자동화(Scheduled Automations)</h3>
+        <p>설정해두면 자동으로 동작합니다. 매일 아침 고객 미팅별 핵심 유스케이스와 질문이 담긴 PDF 브리핑이 받은편지함에 자동 배달됩니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO WALKTHROUGH -->
+<section>
+  <div class="container">
+    <h2 class="section-title">🎬 데모: 영업 리더의 하루와 CoWork</h2>
+    <p class="section-sub">Reza Akhavan이 "Cornflower Kitchen"을 고객으로 가정한 실제 영업 시나리오를 시연합니다</p>
+
+    <div class="demo-timeline">
+
+      <div class="demo-step">
+        <div class="demo-step-num">1</div>
+        <div class="demo-step-content">
+          <span class="demo-timestamp">00:11:30</span>
+          <h3>아침 이메일 브리핑</h3>
+          <p>하루는 Snowflake CoWork에서 온 자동화 이메일로 시작됩니다. 중요 고객인 Cornflower Kitchen에 대한 핵심 인사이트가 하이라이트되어 있습니다. 클릭 한 번으로 이미 리치 시각화와 컨텍스트가 준비된 전체 분석을 CoWork에서 바로 열 수 있습니다.</p>
+          <span class="video-timestamp-badge">🎬 모닝 브리핑 + Deep Research 시작 &nbsp; 11:30〒13:18 · ~1:50</span>
+          <div class="video-embed-wrapper" style="position:relative;">
+            <video id="vid-demo1" src="assets/demo1_morning_briefing.webm" controls preload="metadata" style="width:100%;"></video>
+            <div id="vid-demo1-sub" style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:90%;text-align:center;pointer-events:none;font-family:'Noto Sans KR','Hiragino Sans','Yu Gothic',sans-serif;font-size:clamp(13px,1.6vw,18px);line-height:1.55;font-weight:500;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,0.9);background:rgba(0,0,0,0.72);padding:6px 14px;border-radius:6px;display:none;z-index:5;white-space:pre-line;"></div>
+          </div>
+          <div style="margin-top:10px;">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <span style="font-size:12px;color:#A8C0E0;font-weight:600;">자막:</span>
+              <button onclick="setDemo1Track('ja')" id="Demo1-ja" style="font-size:11px;padding:3px 12px;border-radius:12px;cursor:pointer;background:transparent;color:#A8C0E0;border:1px solid #555;font-weight:600;">🇯🇵 일본어</button>
+              <button onclick="setDemo1Track('en')" id="Demo1-en" style="font-size:11px;padding:3px 12px;border-radius:12px;cursor:pointer;background:#29B5E8;color:#fff;border:1px solid #29B5E8;font-weight:700;">🇺🇸 영어</button>
+              <button onclick="setDemo1Track('off')" id="Demo1-off" style="font-size:11px;padding:3px 12px;border-radius:12px;cursor:pointer;background:transparent;color:#A8C0E0;border:1px solid #555;font-weight:600;">✕ OFF</button>
+            </div>
+          </div>
+          <script>
+          (function() {
+            var CUES = [{s:0.000,e:5.240,en:'and how Snowflake co-work has transformed the way that we work.',ja:'Snowflake CoWork がどのように私たちの働き方を変えたかをご紹介します。'},{s:5.240,e:8.040,en:'I start my day with an email from Snowflake co-work',ja:'私は Snowflake CoWork からのメールで一日を始めます。'},{s:8.040,e:10.000,en:'about Cornflower Kitchen.',ja:'Cornflower Kitchen についての情報です。'},{s:10.000,e:13.680,en:'They\'re an important customer and I care a lot about them.',ja:'重要な顧客で、とても大切にしています。'},{s:13.680,e:16.440,en:'And we can see that there\'s an interesting insight',ja:'メールに重要なインサイトが'},{s:16.440,e:18.320,en:'highlighted in the email.',ja:'ハイライトされています。'},{s:18.320,e:21.120,en:'So I can just click and open this full analysis',ja:'クリックするだけでこのフル分析を'},{s:21.120,e:23.200,en:'and co-work.',ja:'CoWork で開くことができます。'},{s:23.200,e:25.240,en:'Here I\'m seeing an important insight,',ja:'重要なインサイトが表示されています。'},{s:25.240,e:26.600,en:'and I have a question about it.',ja:'質問があります。'},{s:26.600,e:29.600,en:'I can easily follow up and ask a question myself,',ja:'アナリストに頼まずに'},{s:29.600,e:32.720,en:'instead of having to ask an analyst.',ja:'自分でフォローアップして質問できます。'},{s:32.720,e:35.000,en:'I\'m asking about their data engineering tool usage',ja:'データエンジニアリングツールの利用状況を確認し、'},{s:35.000,e:38.240,en:'and checking if this is indeed the highest revenue',ja:'これが本当に最高収益の'},{s:38.240,e:41.840,en:'category for this customer.',ja:'カテゴリかどうかを調べています。'},{s:41.840,e:43.800,en:'And yep, I\'m getting this rich analysis',ja:'リッチな分析結果が'},{s:43.800,e:46.920,en:'with beautiful visuals.',ja:'美しいビジュアルで表示されました。'},{s:46.920,e:50.240,en:'I can see clearly, and I want to save this for later,',ja:'後で見返せるよう保存したいので、'},{s:50.240,e:52.480,en:'so I tap on the Save button here.',ja:'保存ボタンをタップします。'},{s:52.480,e:55.600,en:'With it saved, I can always come back to it, pin it,',ja:'保存したのでいつでも戻れます。ホームにピン留めして'},{s:55.600,e:59.040,en:'to my homepage, and ask follow-up questions.',ja:'フォローアップ質問もできます。'},{s:59.120,e:61.840,en:'Since I\'m really ambitious, I want to go deeper.',ja:'もっと深く掘り下げたいと思います。'},{s:61.840,e:65.840,en:'I want to use deep research to find all the possible ways',ja:'ディープリサーチを使って Cornflower Kitchen の'},{s:65.840,e:68.640,en:'that we can grow Cornflower Kitchen as a customer.',ja:'成長の可能性を全て調べたいと思います。'},{s:68.640,e:73.800,en:'Deep Research is going to go and find all of my available sources.',ja:'ディープリサーチが全ての利用可能なソースを探索します。'},{s:73.800,e:76.320,en:'It\'s going to query structured data sources,',ja:'構造化データソースを照会し、'},{s:76.320,e:77.960,en:'unstructured data sources,',ja:'非構造化データソースも照会し、'},{s:77.960,e:80.360,en:'and even search the web when enabled',ja:'Web 検索が有効なら Web からも'},{s:80.360,e:82.600,en:'to find all of the answers.',ja:'全ての答えを見つけ出します。'},{s:82.600,e:84.720,en:'Deep research used to take a data analyst',ja:'ディープリサーチは従来データアナリストに'},{s:84.720,e:88.720,en:'maybe a day or several hours to do.',ja:'数時間から丸一日かかっていました。'},{s:88.720,e:91.120,en:'Now it only takes a few minutes.',ja:'今ではわずか数分で完了します。'},{s:91.120,e:93.800,en:'Previously I\'d have to ask a data analyst or find a ticket',ja:'以前はデータアナリストに依頼するかチケットを切って'},{s:93.800,e:97.200,en:'and that could take days.',ja:'数日かかることもありました。'},{s:97.200,e:100.600,en:'Now it only takes minutes.',ja:'今ではほんの数分です。'},{s:100.600,e:102.600,en:'Let\'s fast forward...',ja:'少し早送りしましょう…'}];
+            var activeLang='en'; var video=document.getElementById('vid-demo1'); var subDiv=document.getElementById('vid-demo1-sub');
+            if (!video||!subDiv) return;
+            function showCue(t) {
+              var cur=null; for(var i=0;i<CUES.length;i++){if(t>=CUES[i].s&&t<CUES[i].e){cur=CUES[i];break;}}
+              if(!cur||activeLang==='off'){subDiv.style.display='none';return;}
+              var txt=activeLang==='ja'?cur.ja:cur.en;
+              if(txt){subDiv.textContent=txt;subDiv.style.display='block';}else{subDiv.style.display='none';}
+            }
+            video.addEventListener('timeupdate',function(){showCue(video.currentTime);});
+            video.addEventListener('pause',function(){subDiv.style.display='none';});
+            video.addEventListener('ended',function(){subDiv.style.display='none';});
+            video.addEventListener('seeking',function(){subDiv.style.display='none';});
+            window.setDemo1Track=function(lang){
+              activeLang=lang;showCue(video.currentTime);
+              ['Demo1-ja','Demo1-en','Demo1-off'].forEach(function(bid){
+                var el=document.getElementById(bid);if(!el)return;
+                var a=(bid==='Demo1-ja'&&lang==='ja')||(bid==='Demo1-en'&&lang==='en')||(bid==='Demo1-off'&&lang==='off');
+                el.style.background=a?'#29B5E8':'transparent';el.style.color=a?'#fff':'#A8C0E0';
+                el.style.borderColor=a?'#29B5E8':'#555';el.style.fontWeight=a?'700':'600';
+              });
+            };
+          })();
+          </script>
+        </div>
+      </div>
+
+      <div class="demo-step">
+        <div class="demo-step-num">2</div>
+        <div class="demo-step-content">
+          <span class="demo-timestamp">00:12:33</span>
+          <h3>Deep Research + PDF 내보내기 &amp; 이메일 전송</h3>
+          <p>Reza는 <strong>Deep Research</strong>를 실행하여 Cornflower Kitchen 계정을 성장시킬 수 있는 모든 방법을 탐색합니다. 하위 에이전트 스웜이 정형, 비정형, 웹(활성화 시) 등 가용한 모든 데이터 소스를 검색합니다. 분석가에게 수일이 걸리던 작업이 이제 수분 만에 완료됩니다. 보고서에는 카테고리별 매출, 성장 궤적, 크레딧 소비량, 기회 분석이 포함됩니다. 이어서 Reza는 CoWork에 <strong>PDF</strong> 생성을 요청하고, CoWork 내에서 미리보기 후 PM에게 직접 이메일을 보냅니다 — 다운로드나 재포맷 없이.</p>
+          <span class="video-timestamp-badge">🎬 Deep Research 결과 + PDF 내보내기 &nbsp; 13:18〒14:45 · ~1:27</span>
+          <div class="video-embed-wrapper" style="position:relative;">
+            <video id="vid-demo2" src="assets/demo2_deep_research_pdf.webm" controls preload="metadata" style="width:100%;"></video>
+            <div id="vid-demo2-sub" style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:90%;text-align:center;pointer-events:none;font-family:'Noto Sans KR','Hiragino Sans','Yu Gothic',sans-serif;font-size:clamp(13px,1.6vw,18px);line-height:1.55;font-weight:500;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,0.9);background:rgba(0,0,0,0.72);padding:6px 14px;border-radius:6px;display:none;z-index:5;white-space:pre-line;"></div>
+          </div>
+          <div style="margin-top:10px;">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <span style="font-size:12px;color:#A8C0E0;font-weight:600;">자막:</span>
+              <button onclick="setDemo2Track('ja')" id="Demo2-ja" style="font-size:11px;padding:3px 12px;border-radius:12px;cursor:pointer;background:transparent;color:#A8C0E0;border:1px solid #555;font-weight:600;">🇯🇵 일본어</button>
+              <button onclick="setDemo2Track('en')" id="Demo2-en" style="font-size:11px;padding:3px 12px;border-radius:12px;cursor:pointer;background:#29B5E8;color:#fff;border:1px solid #29B5E8;font-weight:700;">🇺🇸 영어</button>
+              <button onclick="setDemo2Track('off')" id="Demo2-off" style="font-size:11px;padding:3px 12px;border-radius:12px;cursor:pointer;background:transparent;color:#A8C0E0;border:1px solid #555;font-weight:600;">✕ OFF</button>
+            </div>
+          </div>
+          <script>
+          (function() {
+            var CUES = [{s:0.000,e:1.000,en:'But let\'s fast forward a bit.',ja:'少し早送りします。'},{s:1.000,e:5.000,en:'We don\'t have 10 minutes and see how deep research can help drive action.',ja:'10分はありません。ディープリサーチがどのようにアクションを導くか見てみましょう。'},{s:5.000,e:11.280,en:'But now that I have the deep research report showing the customers daily revenue analysis,',ja:'顧客の日次収益分析を示すレポートが揃いました。'},{s:11.280,e:13.200,en:'I can see revenue by category.',ja:'カテゴリ別収益が確認できます。'},{s:13.200,e:15.960,en:'I can see which category is growing the fastest.',ja:'最も成長しているカテゴリもわかります。'},{s:15.960,e:21.640,en:'I can see the total credit consumption, their usage patterns and how their core products',ja:'クレジット消費総額、利用パターン、主力製品の'},{s:21.640,e:23.480,en:'are trending.',ja:'トレンドも確認できます。'},{s:23.480,e:25.000,en:'I found this really helpful.',ja:'非常に役立つ情報です。'},{s:25.000,e:29.040,en:'And since I\'m a sales leader, I want to make sure that my team is on the same page and',ja:'セールスリーダーとして、チームが同じ情報を共有し、'},{s:29.040,e:32.480,en:'they should have access to these insights as well.',ja:'このインサイトにアクセスできることが重要です。'},{s:32.480,e:36.480,en:'I can easily turn this into a PDF that my team can review.',ja:'チームがレビューできる PDF に変換できます。'},{s:36.480,e:40.760,en:'So let\'s ask co-work to make this a PDF.',ja:'CoWork に PDF 作成をお願いしましょう。'},{s:40.760,e:46.960,en:'And then just the moment, I got a PDF and I can preview it inside of co-work or download',ja:'あっという間に PDF が生成されました。CoWork 内でプレビューするか'},{s:46.960,e:48.160,en:'it and share it later.',ja:'ダウンロードして後で共有できます。'},{s:48.160,e:49.320,en:'I can print it out.',ja:'印刷することもできます。'},{s:49.320,e:53.560,en:'I can send it via email or even on Slack.',ja:'メールや Slack での共有も可能です。'},{s:53.560,e:58.800,en:'The PDF we\'re seeing here is using the default styling outside out of the box.',ja:'この PDF はデフォルトスタイルを使用しています。'},{s:58.800,e:59.800,en:'And it\'s really easy.',ja:'非常に簡単で、'},{s:59.800,e:63.080,en:'You can build a custom tool that matches your company\'s brand and style guidelines as',ja:'会社のブランドやスタイルガイドラインに'},{s:63.080,e:65.080,en:'well.',ja:'合わせたカスタムツールも作成できます。'},{s:65.080,e:70.200,en:'So let me email this to my PM so she has it ready for the meeting tomorrow.',ja:'では PM にメールしておきましょう。明日の会議に備えられます。'},{s:70.200,e:73.800,en:'And there we go. I just sent the email.',ja:'送信完了。メールを送りました。'},{s:73.800,e:79.120,en:'And she\'ll have a PDF ready for the meeting with the customer tomorrow.',ja:'明日の顧客ミーティングに向けた PDF が届きます。'}];
+            var activeLang='en'; var video=document.getElementById('vid-demo2'); var subDiv=document.getElementById('vid-demo2-sub');
+            if (!video||!subDiv) return;
+            function showCue(t) {
+              var cur=null; for(var i=0;i<CUES.length;i++){if(t>=CUES[i].s&&t<CUES[i].e){cur=CUES[i];break;}}
+              if(!cur||activeLang==='off'){subDiv.style.display='none';return;}
+              var txt=activeLang==='ja'?cur.ja:cur.en;
+              if(txt){subDiv.textContent=txt;subDiv.style.display='block';}else{subDiv.style.display='none';}
+            }
+            video.addEventListener('timeupdate',function(){showCue(video.currentTime);});
+            video.addEventListener('pause',function(){subDiv.style.display='none';});
+            video.addEventListener('ended',function(){subDiv.style.display='none';});
+            video.addEventListener('seeking',function(){subDiv.style.display='none';});
+            window.setDemo2Track=function(lang){
+              activeLang=lang;showCue(video.currentTime);
+              ['Demo2-ja','Demo2-en','Demo2-off'].forEach(function(bid){
+                var el=document.getElementById(bid);if(!el)return;
+                var a=(bid==='Demo2-ja'&&lang==='ja')||(bid==='Demo2-en'&&lang==='en')||(bid==='Demo2-off'&&lang==='off');
+                el.style.background=a?'#29B5E8':'transparent';el.style.color=a?'#fff':'#A8C0E0';
+                el.style.borderColor=a?'#29B5E8':'#555';el.style.fontWeight=a?'700':'600';
+              });
+            };
+          })();
+          </script>
+        </div>
+      </div>
+
+      <div class="demo-step">
+        <div class="demo-step-num">3</div>
+        <div class="demo-step-content">
+          <span class="demo-timestamp">00:14:50</span>
+          <h3>NorthStar 대시보드와 AI Q&amp;A</h3>
+          <p>홈페이지로 돌아가면 멀티 타일 대시보드에서 KPI를 한눈에 확인할 수 있습니다. Reza는 "주간 크레딧 기준으로 가장 빠르게 성장하는 도구는?" 이라는 질문을 대시보드에서 자연어로 바로 묻습니다. SQL도, 티켓도, 분석가도 필요 없습니다. 곧바로 지난 4주와 그 전 4주를 비교하는 분석이 표시됩니다.</p>
+          <span class="video-timestamp-badge">🎬 NorthStar 대시보드 + AI Q&A &nbsp; 14:50〒15:58 · ~1:08</span>
+          <div class="video-embed-wrapper" style="position:relative;">
+            <video id="vid-demo3" src="assets/demo3_dashboard_qa.webm" controls preload="metadata" style="width:100%;"></video>
+            <div id="vid-demo3-sub" style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:90%;text-align:center;pointer-events:none;font-family:'Noto Sans KR','Hiragino Sans','Yu Gothic',sans-serif;font-size:clamp(13px,1.6vw,18px);line-height:1.55;font-weight:500;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,0.9);background:rgba(0,0,0,0.72);padding:6px 14px;border-radius:6px;display:none;z-index:5;white-space:pre-line;"></div>
+          </div>
+          <div style="margin-top:10px;">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <span style="font-size:12px;color:#A8C0E0;font-weight:600;">자막:</span>
+              <button onclick="setDemo3Track('ja')" id="Demo3-ja" style="font-size:11px;padding:3px 12px;border-radius:12px;cursor:pointer;background:transparent;color:#A8C0E0;border:1px solid #555;font-weight:600;">🇯🇵 일본어</button>
+              <button onclick="setDemo3Track('en')" id="Demo3-en" style="font-size:11px;padding:3px 12px;border-radius:12px;cursor:pointer;background:#29B5E8;color:#fff;border:1px solid #29B5E8;font-weight:700;">🇺🇸 영어</button>
+              <button onclick="setDemo3Track('off')" id="Demo3-off" style="font-size:11px;padding:3px 12px;border-radius:12px;cursor:pointer;background:transparent;color:#A8C0E0;border:1px solid #555;font-weight:600;">✕ OFF</button>
+            </div>
+          </div>
+          <script>
+          (function() {
+            var CUES = [{s:0.000,e:6.160,en:'With Snowflake co-work, I have my Norstar dashboards and KPIs accessible for my home page.',ja:'Snowflake CoWork では NorthStar ダッシュボードと KPI にホームページからアクセスできます。'},{s:6.160,e:11.280,en:'I can see multi-tile dashboards with beautiful visuals that I can ask follow-up questions on.',ja:'美しいビジュアルのマルチタイルダッシュボードで、フォローアップ質問もできます。'},{s:13.600,e:17.760,en:'For instance, here I\'m asking which tools are growing the fastest by credits per week',ja:'例えば、先週のクレジット数で最も成長しているツールと'},{s:18.640,e:22.960,en:'and which categories are growing the fastest. So not only can I get an overview of account',ja:'最も成長しているカテゴリを質問しています。'},{s:22.960,e:27.840,en:'health, I can also ask questions in natural language directly on the dashboard. I don\'t have to',ja:'ダッシュボードに自然言語で直接質問できます。'},{s:27.840,e:32.800,en:'ping anyone, I don\'t have to file a ticket, I don\'t have to run SQL queries, it\'s all right here.',ja:'誰かに連絡する必要も、チケット不要、SQL 不要。'},{s:34.400,e:38.800,en:'I can ask a question, wait a few minutes, and boom, I get the breakdown comparing the last',ja:'質問すると数分で結果が返ってきます。'},{s:38.800,e:44.960,en:'four weeks with the previous four weeks. I see the fastest growing tool, the fastest growing',ja:'直近4週間と前4週間の比較が表示されます。最も成長しているツールと'},{s:44.960,e:51.280,en:'category, I can take action on it, view a new chart, search, filter, ask more questions, share',ja:'カテゴリが見え、新しいグラフ表示、検索、フィルタ、'},{s:51.280,e:58.640,en:'and collaborate with my team. Our take on BI is AI first, that\'s a lot different than AI bolted',ja:'追加質問、チームとの共有が可能です。私たちの BI は AI ファーストです。'},{s:58.640,e:65.120,en:'on to existing BI. It\'s taking an AI first approach to how BI should be in this new agentic era.',ja:'既存 BI への後付けではなく、エージェント時代の AI ファースト BI です。'}];
+            var activeLang='en'; var video=document.getElementById('vid-demo3'); var subDiv=document.getElementById('vid-demo3-sub');
+            if (!video||!subDiv) return;
+            function showCue(t) {
+              var cur=null; for(var i=0;i<CUES.length;i++){if(t>=CUES[i].s&&t<CUES[i].e){cur=CUES[i];break;}}
+              if(!cur||activeLang==='off'){subDiv.style.display='none';return;}
+              var txt=activeLang==='ja'?cur.ja:cur.en;
+              if(txt){subDiv.textContent=txt;subDiv.style.display='block';}else{subDiv.style.display='none';}
+            }
+            video.addEventListener('timeupdate',function(){showCue(video.currentTime);});
+            video.addEventListener('pause',function(){subDiv.style.display='none';});
+            video.addEventListener('ended',function(){subDiv.style.display='none';});
+            video.addEventListener('seeking',function(){subDiv.style.display='none';});
+            window.setDemo3Track=function(lang){
+              activeLang=lang;showCue(video.currentTime);
+              ['Demo3-ja','Demo3-en','Demo3-off'].forEach(function(bid){
+                var el=document.getElementById(bid);if(!el)return;
+                var a=(bid==='Demo3-ja'&&lang==='ja')||(bid==='Demo3-en'&&lang==='en')||(bid==='Demo3-off'&&lang==='off');
+                el.style.background=a?'#29B5E8':'transparent';el.style.color=a?'#fff':'#A8C0E0';
+                el.style.borderColor=a?'#29B5E8':'#555';el.style.fontWeight=a?'700':'600';
+              });
+            };
+          })();
+          </script>
+        </div>
+      </div>
+
+      <div class="demo-step">
+        <div class="demo-step-num">4</div>
+        <div class="demo-step-content">
+          <span class="demo-timestamp">00:16:06</span>
+          <h3>iOS 앱 — 고객 미팅으로 이동하며</h3>
+          <p>Uber를 타고 Cornflower Kitchen 경영진과의 미팅에 향하는 중, Reza는 스마트폰을 꺼냅니다. Face ID로 잠금 해제 후 "이 고객이 AI나 ML을 사용한 적 있는지, 있다면 얼마나 사용했는지?"라고 질문합니다. CoWork가 수초 만에 답변합니다. 회의에 정보를 완비한 상태로 도착합니다.</p>
+          <span class="video-timestamp-badge">🎬 iOS 앱 — 모바일 데모 &nbsp; 16:06〒16:58 · ~0:52</span>
+          <div class="video-embed-wrapper" style="position:relative;">
+            <video id="vid-demo4" src="assets/demo4_ios_mobile.webm" controls preload="metadata" style="width:100%;"></video>
+            <div id="vid-demo4-sub" style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:90%;text-align:center;pointer-events:none;font-family:'Noto Sans KR','Hiragino Sans','Yu Gothic',sans-serif;font-size:clamp(13px,1.6vw,18px);line-height:1.55;font-weight:500;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,0.9);background:rgba(0,0,0,0.72);padding:6px 14px;border-radius:6px;display:none;z-index:5;white-space:pre-line;"></div>
+          </div>
+          <div style="margin-top:10px;">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <span style="font-size:12px;color:#A8C0E0;font-weight:600;">자막:</span>
+              <button onclick="setDemo4Track('ja')" id="Demo4-ja" style="font-size:11px;padding:3px 12px;border-radius:12px;cursor:pointer;background:transparent;color:#A8C0E0;border:1px solid #555;font-weight:600;">🇯🇵 일본어</button>
+              <button onclick="setDemo4Track('en')" id="Demo4-en" style="font-size:11px;padding:3px 12px;border-radius:12px;cursor:pointer;background:#29B5E8;color:#fff;border:1px solid #29B5E8;font-weight:700;">🇺🇸 영어</button>
+              <button onclick="setDemo4Track('off')" id="Demo4-off" style="font-size:11px;padding:3px 12px;border-radius:12px;cursor:pointer;background:transparent;color:#A8C0E0;border:1px solid #555;font-weight:600;">✕ OFF</button>
+            </div>
+          </div>
+          <script>
+          (function() {
+            var CUES = [{s:0.000,e:4.720,en:'my computer. So what happens if I\'m in a nougat on the way to meet Cornflower',ja:'パソコンから離れていても大丈夫です。Cornflower Kitchen の経営陣に会いに Uber で向かっています。'},{s:4.720,e:10.520,en:'Kitchen Leadership Team? It\'s a big meeting and they\'re my top customer. On the',ja:'重要な会議で、最上位の顧客です。途中で先ほど保存したインサイトを確認しています。'},{s:10.520,e:14.320,en:'way, I\'m reviewing that insight that I saved earlier. And last minute, I have a',ja:'消費量について質問があり、'},{s:14.320,e:18.200,en:'question about their consumption. And I want to be prepared when I\'m going to',ja:'チームと議論する前に準備しておきたいのです。'},{s:18.200,e:23.800,en:'discuss this with their team. So I ask, I fill up my phone, I unlock with Face ID,',ja:'スマートフォンを取り出し、Face ID でロック解除して'},{s:23.800,e:28.680,en:'and simply ask, have they ever used AI or ML? And if so, how much have they used',ja:'AI や ML を使ったことがある？どれくらい？と質問します。'},{s:28.680,e:34.440,en:'it? Snowflake Colwork gives me a summary really quickly. And it looks like they',ja:'Snowflake CoWork がすぐに要約を提供します。'},{s:34.440,e:39.480,en:'have used AI and ML, but not so much. So that\'s an opportunity for me to follow',ja:'AI と ML を使ったことはあるが、それほど多くはないようです。フォローアップの機会です。'},{s:39.480,e:45.320,en:'up on. And now I\'m informed before the meeting. That\'s just some of what\'s',ja:'会議前に情報を得た状態になりました。これが'},{s:45.320,e:50.840,en:'new with Snowflake Colwork already trusted by industry leaders. And go and',ja:'Snowflake CoWork の新機能の一部です。業界リーダーから信頼されています。'},{s:50.840,e:52.840,en:'try it for yourself today.',ja:'今日から自分で試してみてください。'}];
+            var activeLang='en'; var video=document.getElementById('vid-demo4'); var subDiv=document.getElementById('vid-demo4-sub');
+            if (!video||!subDiv) return;
+            function showCue(t) {
+              var cur=null; for(var i=0;i<CUES.length;i++){if(t>=CUES[i].s&&t<CUES[i].e){cur=CUES[i];break;}}
+              if(!cur||activeLang==='off'){subDiv.style.display='none';return;}
+              var txt=activeLang==='ja'?cur.ja:cur.en;
+              if(txt){subDiv.textContent=txt;subDiv.style.display='block';}else{subDiv.style.display='none';}
+            }
+            video.addEventListener('timeupdate',function(){showCue(video.currentTime);});
+            video.addEventListener('pause',function(){subDiv.style.display='none';});
+            video.addEventListener('ended',function(){subDiv.style.display='none';});
+            video.addEventListener('seeking',function(){subDiv.style.display='none';});
+            window.setDemo4Track=function(lang){
+              activeLang=lang;showCue(video.currentTime);
+              ['Demo4-ja','Demo4-en','Demo4-off'].forEach(function(bid){
+                var el=document.getElementById(bid);if(!el)return;
+                var a=(bid==='Demo4-ja'&&lang==='ja')||(bid==='Demo4-en'&&lang==='en')||(bid==='Demo4-off'&&lang==='off');
+                el.style.background=a?'#29B5E8':'transparent';el.style.color=a?'#fff':'#A8C0E0';
+                el.style.borderColor=a?'#29B5E8':'#555';el.style.fontWeight=a?'700':'600';
+              });
+            };
+          })();
+          </script>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- QUOTES -->
+<section>
+  <div class="container">
+    <h2 class="section-title">💬 주요 인용문</h2>
+    <p class="section-sub">세션에서 나온 핵심 인사이트</p>
+
+    <div class="quotes-grid">
+      <div class="quote-card">
+        <blockquote>미래의 업무는 인간 중심이라고 믿습니다 — 사람이 자율 에이전트를 조종하고, 관리하고, 승인하는 것입니다. 모든 수동 작업을 직접 수행하는 것에서 에이전트를 관리하는 것으로 전환됩니다.</blockquote>
+        <p class="quote-attr">— <strong>Effie Goenawan</strong>, Principal PM, AI · Snowflake</p>
+      </div>
+      <div class="quote-card">
+        <blockquote>Snowflake CoWork는 당신의 비서실장과 같습니다. 모든 사람이 업무 연락처와 회사 연락처를 파악하고 있는 비서실장을 갖게 됩니다 — 관리자가 승인한 환경에서 업무를 더 빠르게 처리할 수 있습니다.</blockquote>
+        <p class="quote-attr">— <strong>Effie Goenawan</strong>, Principal PM, AI · Snowflake</p>
+      </div>
+      <div class="quote-card">
+        <blockquote>우리의 BI 접근 방식은 AI 퍼스트입니다. 기존 BI에 AI를 덧붙이는 것과는 완전히 다릅니다. 이 새로운 에이전트 시대에 BI가 어떠해야 하는지에 대해 AI 퍼스트 접근 방식을 취하고 있습니다.</blockquote>
+        <p class="quote-attr">— <strong>Reza Akhavan</strong>, Sr. Manager Engineering, AI · Snowflake</p>
+      </div>
+      <div class="quote-card">
+        <blockquote>이전에는 데이터 분석가에게 요청하거나 티켓을 제출해야 했고, 며칠이 걸릴 수도 있었습니다. 이제는 단 몇 분이면 됩니다.</blockquote>
+        <p class="quote-attr">— <strong>Reza Akhavan</strong>, Sr. Manager Engineering, AI · Snowflake</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Q&A HIGHLIGHTS -->
+<section style="padding-top: 0;">
+  <div class="container">
+    <h2 class="section-title">❓ 청중 Q&amp;A 하이라이트</h2>
+    <p class="section-sub">빌더스 허브 시어터 청중의 주요 질문</p>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+      <div class="callout">
+        <strong>Q: 모바일 앱 보안은 네트워크 규칙(Network Rules)과 어떻게 연동되나요?</strong><br>
+        A: Snowsight 또는 Snowflake Intelligence 웹 접속과 동일한 방식입니다. 새로운 네트워크 정책이 추가로 도입되지 않습니다.
+      </div>
+      <div class="callout">
+        <strong>Q: 우리 회사 PowerPoint 템플릿을 사용할 수 있나요?</strong><br>
+        A: 네 — Custom Skills를 통해 가능합니다. 관리자 수준의 Skills를 생성하여 조직 전체에 공유할 수 있습니다.
+      </div>
+      <div class="callout">
+        <strong>Q: 에이전트 오케스트레이션을 모니터링하고 관리할 수 있나요?</strong><br>
+        A: 네. 동일한 에이전트 플랫폼 위에 구축되어 있으며, 완전한 평가/모니터링 기능과 에이전트 관리 인터페이스를 갖추고 있습니다.
+      </div>
+      <div class="callout">
+        <strong>Q: Deep Research가 데이터셋 외부 — 웹, 경쟁사 데이터도 검색할 수 있나요?</strong><br>
+        A: 네! 웹 검색을 활성화하면 웹 기반 Deep Research가 가능합니다. 현재 정형 데이터를 중심으로 Public Preview 중이며, 향후 비정형, 웹, MCP 연결 소스(예: Google Drive)로 확장될 예정입니다.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIONS -->
+<section class="actions-section">
+  <div class="container">
+    <div class="section-title">🚀 지금 실행할 수 있는 액션</div>
+    <p class="section-desc">Snowflake CoWork로 조직이 즉시 시작할 수 있는 구체적인 단계</p>
+    <div class="action-list">
+      <div class="action-item">
+        <span class="priority-badge priority-high">Now</span>
+        <span class="action-text">지금 바로 계정에서 <strong>Snowflake CoWork</strong>를 활성화하세요 — 브라우저(Snowsight)로 접속하거나 iOS 앱을 다운로드합니다(App Store에서 "Snowflake Intelligence" 검색). 이메일/Slack 컨텍스트를 연결하면 Cortex Sense의 답변 정확도가 24%에서 83%로 향상됩니다.</span>
+      </div>
+      <div class="action-item">
+        <span class="priority-badge priority-high">Now</span>
+        <span class="action-text">반복적인 보고서 작성 또는 리서치 업무 2~3건을 선정하여 <strong>스케줄 자동화(Scheduled Automations)</strong>를 설정하세요 — 매일 아침 AI가 생성한 인사이트를 받은편지함에서 확인할 수 있습니다. 수동 작업 제로, 분석가 대기 시간 제로.</span>
+      </div>
+      <div class="action-item">
+        <span class="priority-badge priority-mid">Soon</span>
+        <span class="action-text">주요 고객 리서치 또는 경쟁 분석에 <strong>Deep Research</strong>(Public Preview)를 파일럿 적용하세요. 현재 정형 Snowflake 데이터에서 동작하며, 웹 검색과 비정형 데이터 기반은 곧 제공됩니다.</span>
+      </div>
+      <div class="action-item">
+        <span class="priority-badge priority-mid">Soon</span>
+        <span class="action-text">조직을 위한 <strong>Custom Skills</strong>를 생성하세요 — 회사 PowerPoint 및 PDF 템플릿을 관리자 수준 Skills로 등록하면 전체 팀이 수동 포맷팅 없이 브랜드에 맞는 산출물을 생성할 수 있습니다.</span>
+      </div>
+      <div class="action-item">
+        <span class="priority-badge priority-low">Explore</span>
+        <span class="action-text">기존 수동 워크플로(주간 보고, 승인 흐름, 고객 브리핑 준비)를 CoWork의 <strong>자율 에이전트(Autonomous Agent)</strong> 기능에 매핑하세요. Samsung의 AX 모델처럼 AI가 지속적으로 신호를 모니터링하고 액션을 자동 라우팅할 수 있는 프로세스를 식별합니다.</span>
+      </div>
+      <div class="action-item">
+        <span class="priority-badge priority-low">Explore</span>
+        <span class="action-text">정적 BI 보고서의 대체로 <strong>NorthStar 대시보드 + 자연어 Q&amp;A</strong>를 평가하세요 — SQL 불필요, 티켓 불필요, 분석가 불필요. 대시보드에서 직접 질문하고 즉시 분석 결과를 받으세요.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="container">
+  <div class="cta-section">
+    <h2>🚀 지금 Snowflake CoWork를 체험하세요</h2>
+    <p>플랫폼이 준비되었습니다. iOS 앱을 다운로드하고 비즈니스 데이터 기반의 개인 업무 에이전트를 경험해 보세요.</p>
+    <div class="cta-buttons">
+      <a href="https://app.snowflake.com" class="btn-primary">Snowflake CoWork 열기</a>
+      <a href="https://reg.snowflake.com/flow/snowflake/summit26/sessions/page/catalog/session/1773336071109001Td8j" class="btn-secondary">세션 녹화 보기</a>
+    </div>
+    <div style="margin-top: 24px;">
+      <span class="tag">iOS App Store</span>
+      <span class="tag">Deep Research (Preview)</span>
+      <span class="tag">Artifacts (Preview)</span>
+      <span class="tag">User Memory &amp; Skills</span>
+      <span class="tag">멀티 타일 대시보드</span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Snowflake Summit 2026 · 세션 WN202T · "What's New: Snowflake CoWork and Cortex Agents for Real Business Impact"</p>
+  <p style="margin-top: 8px;">발표자: <strong>Effie Goenawan</strong> &amp; <strong>Reza Akhavan</strong> · 2026년 6월 2일 화요일 · 빌더스 허브 시어터</p>
+
+  <p style="margin-top:16px;font-size:11px;letter-spacing:0.08em;opacity:0.35;font-weight:500;">crafted by Yuki Sakuragi</p>
+</footer>
+
+</body>
+</html>
